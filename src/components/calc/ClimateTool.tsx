@@ -51,9 +51,10 @@ export default function ClimateTool({ mode, fixedMonth, place, other, idPrefix =
     // Places without a page are plain text with a "no page yet" tag (testeurs naïfs, tour 2 : bold Goa looked like a link).
     const name = (r: FRow, tag = true) => (links[r.d.id] ? <a href={links[r.d.id]} className="font-semibold text-accent-700 underline">{r.d.name}</a> : <span className="text-navy-900">{r.d.name}{tag && <> <span className="text-xs text-navy-600">(no page yet)</span></>}</span>);
     const pick = (r: FRow | null) => r && <>{name(r, false)} ({deg(r.high)})</>;
-    return (
+    // Formulaire collant sur ordinateur (plus de grand vide sous la colonne) ; la note de lecture sous les deux colonnes, sur toute la largeur.
+    return (<>
       <div className="grid gap-4 md:grid-cols-2">
-        <form className={`${box} grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2`} onSubmit={(e) => e.preventDefault()}>
+        <form className={`${box} grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 md:self-start md:[@media(min-height:720px)]:sticky md:[@media(min-height:720px)]:top-24`} onSubmit={(e) => e.preventDefault()}>
           {monthField}
           <NumberField id={`${idPrefix}-high`} label="Daytime high at least" value={minHigh} onChange={setMinHigh} unit="°C" max={45} help="24 °C: beach weather. 20 °C: sightseeing." />
           <SelectField id={`${idPrefix}-sea`} label="Sea at least" value={String(minSea)} onChange={(x) => setMinSea(Number(x))} options={SEA.map((x) => ({ value: String(x), label: x ? `${x} °C` : 'Any sea, or no sea' }))} help="20 °C: most people swim." />
@@ -78,10 +79,10 @@ export default function ClimateTool({ mode, fixedMonth, place, other, idPrefix =
             </div>
           ))}
           {(v.hidden > 0 || all) && <button type="button" onClick={() => setAll(!all)} aria-expanded={all} className="mt-3 inline-flex h-12 items-center rounded-lg border border-navy-300 px-4 text-sm font-semibold text-navy-900 hover:bg-navy-50">{all ? 'Show fewer places' : `Show all ${v.count} places`}</button>}
-          <p className="mt-2 text-xs text-navy-600">Typical month, not a forecast. Places with a page and a full rain record come first; a rainy month ({RAINY_WET} wet days or more) goes last. "Wet days not recorded": the station has no reliable rain record for that month, so the place is left out when you set a wet-day limit. <a href={methodHref} className="underline">How the figures are made</a>.</p>
         </div>
       </div>
-    );
+      <p className="mt-3 px-4 pb-4 text-xs text-navy-600">Typical month, not a forecast. Places with a page and a full rain record come first; a rainy month ({RAINY_WET} wet days or more) goes last. "Wet days not recorded": the station has no reliable rain record for that month, so the place is left out when you set a wet-day limit. <a href={methodHref} className="underline">How the figures are made</a>.</p>
+    </>);
   }
 
   const A = dest(a); const B = b ? dest(b) : null;
@@ -97,7 +98,7 @@ export default function ClimateTool({ mode, fixedMonth, place, other, idPrefix =
   ];
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <form className={`${box} grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2`} onSubmit={(e) => e.preventDefault()}>
+      <form className={`${box} grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 md:self-start md:[@media(min-height:720px)]:sticky md:[@media(min-height:720px)]:top-24`} onSubmit={(e) => e.preventDefault()}>
         {mode === 'compare' && <SelectField id={`${idPrefix}-a`} label="First place" value={a} onChange={setA} options={destOpts} />}
         {monthField}
         <SelectField id={`${idPrefix}-b`} label={mode === 'compare' ? 'Second place' : 'Compare with'} value={b} onChange={setB} options={[...(mode === 'compare' ? [] : [{ value: '', label: 'No other place' }]), ...destOpts.filter((o) => o.value !== a)]} />

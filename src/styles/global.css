@@ -139,21 +139,23 @@ header nav[aria-label] .nav-dropdown-trigger:hover, header nav[aria-label] > div
 header nav[aria-label] > div:first-child a[hreflang], header nav[aria-label] > div:first-child a[lang] { border-color:rgba(255,255,255,.6) !important; }
 header nav[aria-label] img[src^="data:"] { background:#fff; border-radius:8px; padding:2px; }
 .nav-dropdown-panel a, #mobile-menu a, #mobile-menu button { color:#00123A !important; }
-main > div:first-child { padding-top:0 !important; }
-main > div > header:has(h1), main > div > header:has(h1) ~ :not(section,[data-outil]):has(~ [data-outil]) { box-shadow:0 0 0 100vmax #012169; clip-path:inset(0 -100vmax); margin-bottom:0 !important; }
-main > div > header:has(h1) { background:#012169; color:#fff; padding:1.6rem 0 1.4rem; }
-main > div > header:has(h1) ~ :not(section,[data-outil]):has(~ [data-outil]) { background:#012169; margin-top:0 !important; margin-bottom:1rem !important; clip-path:inset(0 -100vmax -1rem) !important; }
-main > div > header:has(h1) ~ :not(section,nav,[data-outil]):has(~ [data-outil]) :is(p,span,a,label,li,time) { color:rgba(255,255,255,.92) !important; }
-main > div > header:has(h1) h1 { color:#fff !important; letter-spacing:-0.02em; }
-main > div > header:has(h1) h1 span { color:#F7B9C2 !important; }
-main > div > header:has(h1) p, main > div > header:has(h1) div, main > div > header:has(h1) a, main > div > header:has(h1) time, main > div > header:has(h1) span:not(h1 span) { color:rgba(255,255,255,.92) !important; }
-main > div > header:has(h1) + nav { background:#012169; box-shadow:0 0 0 100vmax #012169; clip-path:inset(0 -100vmax); margin:0 !important; padding-bottom:.8rem; }
-main > div > header:has(h1) + nav, main > div > header:has(h1) + nav * { color:#fff !important; }
-main > div > header:has(h1) + nav a[class*="bg-white"] { background:#C8102E !important; border-color:#C8102E !important; color:#FFFFFF !important; }
-main > div > header:has(h1) + nav a[class*="bg-white"] * { color:#FFFFFF !important; }
-main > div > header:has(h1) + nav a[class*="bg-white"]:hover { background:#AA0E27 !important; }
-main [data-outil] , main > div > header:has(h1) + :not(nav,style,script,p,.clamp,[class*="amber"],[class*="border-l"]) , main > div > header:has(h1) + nav + * , main > div > header:has(h1) ~ astro-island:first-of-type > *:first-child { border-image:linear-gradient(#012169 0 5.5rem, transparent 5.5rem) fill 0//0 100vmax; }
-main [data-outil] > astro-island > :first-child, main [data-outil] > div:not([class*="amber"]):first-of-type, main > div > header:has(h1) ~ astro-island:first-of-type > :first-child > :first-child { background:#fff; border-top:6px solid #C8102E !important; border-radius:14px;  }
+/* Bandeau unique (recette du 2026-11-28, appliquée le 2026-11-29) : un seul conteneur peint [data-bandeau] porte le fil
+   d'Ariane, le titre, le chapeau et le simulateur ; ses blocs ne peignent plus rien (avant : titre, chapeau et simulateur
+   peints chacun par box-shadow/border-image = couture, et les pages intérieures n'avaient pas de bandeau). */
+main [data-bandeau] { background:#012169; color:#fff; }
+main [data-bandeau] > div { display:flow-root; padding-bottom:1.5rem; }
+main [data-bandeau] [data-ariane] :is(a,span,li,p,time) { color:#fff !important; }
+main [data-bandeau] [data-ariane] a { text-decoration:underline; text-decoration-color:rgba(255,255,255,.6); text-underline-offset:3px; }
+main [data-bandeau] header { padding:1rem 0 .6rem; margin-bottom:0 !important; }
+main [data-bandeau] header h1 { color:#fff !important; letter-spacing:-0.02em; }
+main [data-bandeau] header h1 span { color:#F7B9C2 !important; }
+main [data-bandeau] header :is(p,div,a,time,span):not(h1 *), main [data-bandeau] > div > p, main [data-bandeau] > div > p * { color:rgba(255,255,255,.92) !important; }
+main [data-bandeau] > div > p a { text-decoration-color:#F7B9C2 !important; }
+main [data-bandeau] [data-outil] { color:#00123A; margin-bottom:0 !important; }
+main [data-outil] > div:first-of-type { background:#fff; border-top:6px solid #C8102E !important; border-radius:14px; }
+main [data-bandeau] ~ div { padding-top:1.5rem !important; }
+/* check-premier-ecran : sur ordinateur, bandeau plus serré pour que le premier champ tienne dans le premier écran */
+@media (min-width: 768px) { main [data-bandeau] header { padding:.4rem 0 .6rem; } }
 main > div > section:nth-of-type(even), main > div > div.prose:nth-of-type(odd) { border-image:conic-gradient(#E4E8F1 0 0) fill 0//0 100vmax; padding-block:1.75rem; }
 main section h2, main .prose h2{color:#00123A!important;text-decoration:underline;text-decoration-color:#C8102E;text-decoration-thickness:5px;text-underline-offset:9px;text-decoration-skip-ink:none}
 main .bg-accent-50 { background:#FBECEE !important; border-left:6px solid #C8102E; }
@@ -166,13 +168,6 @@ main table thead th { color:#00123A; border-bottom-color:transparent !important;
 body > footer, footer.mt-16 { background:#00123A !important; border-top:5px solid #C8102E !important; }
 body > footer *, footer.mt-16 * { color:#F1F5F9 !important; border-color:rgba(255,255,255,.18) !important; }
 body > footer a, footer.mt-16 a { color:#F7B9C2 !important; }
-/* sites sans data-outil : simulateur directement dans un astro-island (carte .rechner) ou dans une section/div enveloppe */
-main > div > header:has(h1):has(~ astro-island:first-of-type > .rechner.rechner) { padding-bottom:4.5rem; }
-main > div > header:has(h1) ~ astro-island:first-of-type > .rechner.rechner { border-image:none !important; position:relative; margin-top:-3.25rem; background:#fff !important; border:1px solid #D2D6DA !important; border-top:6px solid #C8102E !important; border-radius:14px;  }
-main > div > header:has(h1) ~ astro-island:first-of-type > .rechner.rechner > :first-child { background:transparent !important; border-top:0 !important; box-shadow:none !important; border-radius:0; }
-main > div > header:has(h1) [class*="bg-white"], main > div > header:has(h1) [class*="bg-white"] * { color:#00123A !important; }
-main > div > header:has(h1) + :is(section,div):not([data-outil]) > astro-island > :first-child { background:#fff; border-top:6px solid #C8102E !important; border-radius:14px;  }
-
 /* corrections v3 */
 footer .rounded-full, footer [class*="bg-"] { background:transparent !important; border-color:rgba(255,255,255,.35) !important; }
 main button[aria-pressed="true"]:not(#z) { background:#C8102E !important; color:#FFFFFF !important; }
@@ -180,11 +175,8 @@ main button[aria-pressed="false"]:not(#z) { background:#fff !important; color:#0
 .skip-link:not(#z) { background:#00123A !important; color:#fff !important; }
 body button.fixed:not(#z), body button.fixed:not(#z) * { background:#FBECEE !important; color:#00123A !important; }
 body button.fixed:not(#z) { border:0 !important; border-top:4px solid #C8102E !important; }
-main > div > header:has(h1) ~ :not(section,nav,[data-outil]):has(~ [data-outil]):is(p,div,time) { color:#fff !important; }
 main :is(p,li,td,caption) a:not([class*="rounded"]):not(#z) { text-decoration-thickness:auto !important; text-underline-offset:auto !important; }
 main :is(p,li,td,caption,span) > a:not([class*="rounded"]):not([class*="block"]):not([class*="flex"]) { padding-block:3px; }
-main > div > header:has(h1) + :is(section,div):not(nav,style,script,p,.clamp,[class*="amber"],[class*="border-l"]) > h2:first-child:not(#z) { color:#fff !important; text-decoration-color:#C8102E; }
-main > div > header:has(h1) label:not(#z) { color:#fff !important; }
 header nav[aria-label] a span[class*="text-accent"]:not(#z) { color:#F7B9C2 !important; }
 .skip-link:not(:focus) { opacity:0; }
 body :is(a,div,button,aside)[class*="fixed"][class*="bottom-"]:not(nav):not(#z), body :is(a,div,button,aside)[class*="fixed"][class*="bottom-"]:not(nav):not(#z) * { background:#FBECEE !important; color:#00123A !important; }

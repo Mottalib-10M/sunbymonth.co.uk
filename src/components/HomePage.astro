@@ -19,11 +19,13 @@ const sources = x.sources.map((k) => ({ name: SOURCES[k].label, url: SOURCES[k].
 const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources}>
+  <Fragment slot="bandeau">
   <header class="mb-4">
     <h1 class="font-serif text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
   </header>
   <p class="mb-4 text-base text-navy-700 sm:text-lg"><Fragment set:html={x.intro(h)} /></p>
   <div data-outil class="mb-4"><div data-chrome><ClimateTool client:load mode="finder" idPrefix="home" links={toolLinks()} methodHref={route('method', lang)} /></div></div>
+  </Fragment>
   <p class="mb-6 text-sm text-navy-600">Independent site: {AUTHOR_NAME} sells no holidays · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method')}</a> · <a href={route('about', lang)} class="underline hover:text-navy-900">About</a></p>
   <Clamp text={x.resume(h)} lang={lang} id="clamp-home" class="mb-8" />
   <div class="prose prose-slate max-w-none prose-headings:font-serif"><Fragment set:html={x.body(h)} /></div>

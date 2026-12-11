@@ -20,6 +20,6 @@ ${h.table(['Place', 'Country', 'Daytime high', 'Night low', 'Sea', 'Wet days', '
     { q: 'Is it warm enough to swim in the Mediterranean in April?', a: `For most people, not yet. The sea averages ${h.sea('majorca', m)} off Majorca, ${h.sea('crete', m)} off Crete and ${h.sea('antalya', m)} off Antalya in April. It passes 20 °C in the east in May and in the west in June. Heated pools help.` },
     { q: 'Is Dubai too hot in April?', a: `Not yet for most visitors: the April average is ${h.hi('dubai', m)} by day and ${h.lo('dubai', m)} at night. By May it reaches ${h.hi('dubai', 5)}, and outdoor time shrinks to the morning and evening. Early April is cooler than late April, and the sea is already warm enough to swim.` },
   ],
-  related: ['march', 'may', 'larnaca', 'cancun'],
+  related: ['march', 'easter-2027', 'may', 'larnaca', 'cancun'],
   sources: ['ghcn', 'oisst', 'wmo_normals'],
 });

@@ -10,7 +10,8 @@ export const CURRENCY = 'GBP';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-13';
+// Date du dernier commit qui touche le contenu, écrite par scripts/date-maj.mjs (MASTERFACTORY IV.8.2).
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of holiday weather tables computed from NOAA station records and sea temperature grids, 1991 to 2020"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners computes, for each holiday destination, the monthly averages of daytime high, night low, rainfall, wet days and sea temperature from the daily records of named weather stations in NOAA's GHCN-Daily archive and from NOAA's OISST sea surface temperature grid, over the 1991 to 2020 reference period. Every figure names its station and the number of years behind it. We are not a travel agent, sell no holiday and ask for no contact details."};

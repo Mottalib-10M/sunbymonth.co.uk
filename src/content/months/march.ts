@@ -14,6 +14,8 @@ ${h.table(['Place', 'Country', 'Daytime high', 'Night low', 'Sea', 'Wet days', '
 <h2>Short haul in March: the Canaries or nothing</h2>
 <p>Inside 3,500 km of London, ${h.count(m, { minHigh: 22, minSea: null, maxWet: null, maxKm: 3500 })} places average 22 °C or more by day in March. Most of them are Atlantic islands; the exception is Marrakech, inland, at ${h.hi('marrakech', m)}. The islands are not at their warmest, but they are the only short-haul places where a day by the pool is a reasonable bet, with ${h.wet('fuerteventura', m)} of rain in Fuerteventura and ${h.wet('tenerife', m)} in Tenerife. The trade wind keeps the afternoons fresh, and the sea there sits at ${h.sea('tenerife', m)}.</p>
 <p>Southern Spain and the Algarve are pleasant for walking at ${h.hi('malaga', m)} in Malaga, but a March week there is a city or golf holiday, not a beach one. Cyprus gets close, ${h.hi('larnaca', m)} in Larnaca, with cooler nights than the Canaries.</p>
+<h2>Easter 2027 falls on 28 March</h2>
+<p>Easter is early in 2027: Easter Sunday is on 28 March, and many councils in England close schools from 26 March to 9 April 2027, so the first week of the Easter holiday is a March week. The places above that hold their warmth into late March, the Canaries first, are the safer bet for it. For the second week, in early April, see ${h.a('april', 'where is hot in April')}, and for both weeks side by side, ${h.a('easter-2027', 'where is hot at Easter 2027')}.</p>
 <h2>Further away: heat that holds</h2>
 <p>The Red Sea resorts are a strong choice before the heat sets in: ${h.hi('hurghada', m)} by day in Hurghada with a sea of ${h.sea('hurghada', m)}. In the Caribbean, March sits in the dry season: compare ${h.a('compare', 'two places side by side')}. For the following month, see ${h.a('april', 'where is hot in April')}; for the one before, ${h.a('february', 'February')}.</p>`,
   faqs: (h) => [
@@ -21,6 +23,6 @@ ${h.table(['Place', 'Country', 'Daytime high', 'Night low', 'Sea', 'Wet days', '
     { q: 'Where is the warmest place in Europe in March?', a: `Among the places on this site, the Canary Islands, which are Spanish territory, are the warmest European holiday destinations in March: ${h.hi('tenerife', m)} in southern Tenerife and ${h.hi('gran-canaria', m)} in Gran Canaria. Mainland Europe peaks in the south of Spain, with ${h.hi('malaga', m)} in Malaga.` },
     { q: 'Is March a good month for Dubai?', a: `March is one of the comfortable months in Dubai, with a daytime high of ${h.hi('dubai', m)} and nights around ${h.lo('dubai', m)}. The sea is ${h.sea('dubai', m)}. From May the highs pass 35 °C and outdoor time shrinks to mornings and evenings.` },
   ],
-  related: ['february', 'april', 'tenerife', 'hurghada'],
+  related: ['february', 'april', 'easter-2027', 'tenerife', 'hurghada'],
   sources: ['ghcn', 'oisst', 'wmo_normals'],
 });

@@ -12,6 +12,10 @@
     "oisst_ncei": { "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst", "label": { "en": "NOAA NCEI: Optimum Interpolation Sea Surface Temperature, product page" } },
     "wmo_normals": { "url": "https://www.ncei.noaa.gov/products/wmo-climate-normals", "label": { "en": "NOAA NCEI: WMO climate normals, the 1991-2020 reference period" } },
     "nhc": { "url": "https://www.nhc.noaa.gov/climo/", "label": { "en": "NOAA National Hurricane Center: tropical cyclone climatology" } },
-    "solcalc": { "url": "https://gml.noaa.gov/grad/solcalc/", "label": { "en": "NOAA Global Monitoring Laboratory: solar calculator, the day-length method" } }
+    "solcalc": { "url": "https://gml.noaa.gov/grad/solcalc/", "label": { "en": "NOAA Global Monitoring Laboratory: solar calculator, the day-length method" } },
+    "term_kirklees": { "url": "https://www.kirklees.gov.uk/beta/schools/school-term-dates.aspx", "label": { "en": "Kirklees Council: school term dates 2026 to 2027 (read on 11 December 2026)" } },
+    "term_ealing": { "url": "https://www.ealing.gov.uk/info/201123/your_child_at_school/119/term_and_holiday_dates/2/", "label": { "en": "Ealing Council: term and holiday dates 2026 to 2027 (read on 11 December 2026)" } },
+    "term_leeds": { "url": "https://www.leeds.gov.uk/schools-and-education/school-holidays-and-term-dates", "label": { "en": "Leeds City Council: school holidays and term dates 2026 to 2027 (read on 11 December 2026)" } },
+    "term_govuk": { "url": "https://www.gov.uk/school-term-holiday-dates", "label": { "en": "GOV.UK: find school term and holiday dates from your local council" } }
   }
 }

@@ -71,6 +71,8 @@ export const KIT = {
     const links = toolLinks();
     const v = C.finderView(m, C.DEFAULT_CRITERIA, false, (id) => id in links);
     const p = (r: C.Row | null) => (r ? `${r.d.name} (${deg(r.high)})` : 'none');
+    // December to February: no short-haul place passes the default wishes, say so in words instead of « is none »
+    if (!v.near) return `in ${month(m)} no short-haul place passes the finder’s default settings; long haul, ${p(v.far)}`;
     return `in ${month(m)} the top short-haul pick is ${p(v.near)}; long haul, ${p(v.far)}`;
   },
   /** Names of the places with at least one month without a rain record. */

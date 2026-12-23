@@ -1,6 +1,6 @@
 name: deploy
 
-# Publie le site sur GitHub Pages à chaque push sur main, et après chaque passe de update-data
+# Publie le site sur GitHub Pages à chaque push sur main, le 1er de chaque mois, et après chaque passe de update-data
 # (un push fait avec GITHUB_TOKEN ne relance pas les workflows, d'où workflow_run).
 on:
   push:
@@ -8,6 +8,9 @@ on:
   workflow_run:
     workflows: [update-data]
     types: [completed]
+  # Le 1er de chaque mois : la phrase d'accueil « Where is hot this month » cite le mois du build.
+  schedule:
+    - cron: '15 0 1 * *'
   workflow_dispatch:
 
 permissions:

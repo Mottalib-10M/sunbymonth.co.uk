@@ -1,5 +1,5 @@
 import type { FAQ, Helpers } from '../lib/page-types';
-const n = 11; // the month of our last reading (November 2026), for the fixed examples in the text; the finder uses the reader's month
+const n = new Date().getUTCMonth() + 1; // the month of the build: deploy.yml rebuilds the site on the 1st of each month, so the sentence follows the calendar
 export const HOME = {
   title: 'Where Is Hot: Holiday Weather by Month for 62 Places',
   description: 'Where is hot this month: holiday weather by month for 62 places, with daytime highs, sea temperature and wet days from NOAA records, 1991 to 2020. Free finder.',

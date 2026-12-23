@@ -42,6 +42,8 @@ describe('finderView', () => {
       const s = KIT.answer(m);
       if (v.near) expect(s).toContain(v.near.d.name);
       if (v.far) expect(s).toContain(v.far.d.name);
+      if (!v.near) expect(s).toContain('no short-haul place');
+      expect(s).not.toContain('pick is none');
     }
   });
 
